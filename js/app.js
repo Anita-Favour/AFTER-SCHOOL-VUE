@@ -102,6 +102,18 @@ createApp({
             this.orderMessage = '';
         },
 
+        teacherNames(lesson) {
+            const names = [];
+            this.teachers.forEach(teacher => {
+                // does this teacher's lessonIds list contain this lesson's id?
+                if (teacher.lessonIds.includes(lesson._id)) {
+                    names.push(teacher.firstName + ' ' + teacher.lastName);
+                }
+            });
+            if (names.length === 0) return 'Not assigned';
+            return names.join(', ');
+        },
+
         // Add one space of a lesson to the cart
         addToCart(lesson) {
             if (lesson.space > 0) {
@@ -216,6 +228,8 @@ createApp({
                     console.error('Checkout failed:', error);
                     this.orderMessage = 'Sorry, something went wrong. Please try again.';
                 });
+
+
         }
     },
 
